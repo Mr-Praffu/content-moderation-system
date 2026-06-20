@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMCM | Social Media Content Moderation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+
+    <section class="auth-screen" id="auth">
+      <div class="auth-hero panel">
+        <div class="eyebrow">AI-powered moderation dashboard</div>
+        <h1>SMCM</h1>
+        <p class="hero-copy">
+          Social Media Content Moderation with secure access, multilingual text screening,
+          image safety checks, and a clean content-first publishing flow.
+        </p>
+        <div class="hero-grid">
+          <div class="hero-tile">
+            <span class="tile-label">Auth</span>
+            <strong>JWT + OTP</strong>
+            <p>Verified signup and protected user actions.</p>
+          </div>
+          <div class="hero-tile">
+            <span class="tile-label">NLP</span>
+            <strong>Text moderation</strong>
+            <p>Language-aware screening before publishing.</p>
+          </div>
+          <div class="hero-tile">
+            <span class="tile-label">Vision</span>
+            <strong>Image safety</strong>
+            <p>Automated visual checks for harmful content.</p>
+          </div>
+          <div class="hero-tile">
+            <span class="tile-label">Feed</span>
+            <strong>Clean posts only</strong>
+            <p>Flagged content stays out of the public timeline.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-panel panel">
+        <div class="auth-tabs" id="authTabs">
+          <button class="tab-btn active" id="loginTab" type="button">Log In</button>
+          <button class="tab-btn" id="signupTab" type="button">Sign Up</button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <h2>Welcome back</h2>
+          <p class="form-copy">Access the moderation console and continue publishing safely.</p>
+
+          <label for="loginUser">Username</label>
+          <input id="loginUser" placeholder="Enter your username" required>
+
+          <label for="loginPass">Password</label>
+          <input id="loginPass" type="password" placeholder="Enter your password" required>
+
+          <button type="submit" class="primary-btn">Log In</button>
+          <p class="switch-copy">New here? <button type="button" class="link-btn" id="toggleLink">Create an account</button></p>
+        </form>
+
+        <form id="signupForm" class="auth-form hidden">
+          <h2>Create account</h2>
+          <p class="form-copy">Register to start posting moderated content through the platform.</p>
+
+          <label for="signUser">Username</label>
+          <input id="signUser" placeholder="Choose a username" required>
+
+          <label for="signEmail">Email</label>
+          <input id="signEmail" type="email" placeholder="Enter your email" required>
+
+          <label for="signPass">Password</label>
+          <input id="signPass" type="password" placeholder="Create a password" required>
+
+          <button type="submit" class="primary-btn">Send OTP</button>
+          <p class="switch-copy">Already registered? <button type="button" class="link-btn" id="toggleLinkSignup">Back to login</button></p>
+        </form>
+
+        <form id="otpForm" class="auth-form hidden">
+          <h2>Verify email</h2>
+          <p class="form-copy">Enter the OTP sent to your email to activate the account.</p>
+
+          <label for="otpCode">OTP Code</label>
+          <input id="otpCode" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP" required>
+
+          <button type="submit" class="primary-btn">Verify Account</button>
+          <p class="switch-copy">Need to edit details? <button type="button" class="link-btn" id="otpBackBtn">Back to sign up</button></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="app-shell hidden" id="app">
+      <header class="topbar panel">
+        <div>
+          <div class="eyebrow">AI-powered safety platform</div>
+          <h2>Social Media Content Moderation</h2>
+        </div>
+        <div class="topbar-actions">
+          <button class="danger-btn" id="logoutBtn" type="button">Log out</button>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <aside class="sidebar">
+          <section class="panel profile-card">
+            <div class="profile-head">
+              <div class="avatar" id="profileAvatar">U</div>
+              <div>
+                <div class="eyebrow">Logged in as</div>
+                <h3 id="welcomeUser">User</h3>
+              </div>
+            </div>
+            <p class="muted-copy">
+              This dashboard highlights clean content flow, moderation feedback, and a filtered public feed.
+            </p>
+          </section>
+
+          <section class="panel stat-stack">
+            <div class="stat-card">
+              <span>Total feed posts</span>
+              <strong id="totalPostsStat">0</strong>
+            </div>
+            <div class="stat-card">
+              <span>Posts with images</span>
+              <strong id="imagePostsStat">0</strong>
+            </div>
+            <div class="stat-card">
+              <span>Text-only posts</span>
+              <strong id="textPostsStat">0</strong>
+            </div>
+          </section>
+
+          <section class="panel quick-notes">
+            <h3>Core capabilities</h3>
+            <ul>
+              <li>Verified sign-up with OTP</li>
+              <li>Protected post creation and deletion</li>
+              <li>Text and image moderation pipeline</li>
+              <li>Live feed filtering and search</li>
+            </ul>
+          </section>
+        </aside>
+
+        <section class="main-column">
+          <section class="panel composer-card">
+            <div class="section-head">
+              <div>
+                <div class="eyebrow">Create post</div>
+                <h3>Publish moderated content</h3>
+              </div>
+              <div class="micro-badge" id="composerStatus">Ready to analyse</div>
+            </div>
+
+            <div id="aiProgressWrapper" class="progress-shell">
+              <div id="aiBar"></div>
+            </div>
+
+            <div id="toxMeter" class="tox-meter">Awaiting content submission</div>
+
+            <form id="postForm" class="composer-form">
+              <label for="postText">Post text</label>
+              <textarea id="postText" rows="5" placeholder="Write a message for the public feed..."></textarea>
+
+              <div class="composer-meta">
+                <span id="charCount">0 characters</span>
+                <span id="contentHint">Add text, image, or both</span>
+              </div>
+
+              <div class="upload-row">
+                <label class="upload-box" for="postImage">
+                  <input id="postImage" type="file" accept="image/*" hidden>
+                  <span class="upload-title">Upload image</span>
+                  <span class="upload-subtitle">PNG, JPG, JPEG supported</span>
+                </label>
+                <div class="preview-card" id="previewCard">
+                  <span class="preview-empty">No image selected</span>
+                  <img id="imagePreview" alt="Selected preview" class="hidden">
+                </div>
+              </div>
+
+              <div class="action-row">
+                <button type="submit" id="postBtn" class="primary-btn wide-btn">
+                  <span id="postTextBtn">Publish Post</span>
+                  <span id="loader" class="loader hidden"></span>
+                </button>
+                <button type="button" class="ghost-btn" id="clearBtn">Clear Draft</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel feed-panel">
+            <div class="section-head feed-head">
+              <div>
+                <div class="eyebrow">Public feed</div>
+                <h3>Visible clean content</h3>
+              </div>
+              <div class="feed-tools">
+                <input id="searchInput" type="search" placeholder="Search posts or authors">
+                <select id="feedFilter">
+                  <option value="all">All posts</option>
+                  <option value="image">Image posts</option>
+                  <option value="text">Text only</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="feed-list" id="feed"></div>
+            <div class="empty-state hidden" id="emptyState">
+              <h4>No posts found</h4>
+              <p>Try changing the filter, search term, or create the first clean post.</p>
+            </div>
+          </section>
+        </section>
+      </main>
+    </section>
+
+    <div id="toast"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

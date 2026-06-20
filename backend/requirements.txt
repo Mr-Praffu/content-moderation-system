@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+sqlalchemy
+pydantic
+passlib[bcrypt]
+python-jose[cryptography]
+transformers
+torch
+Pillow
+langdetect
+uvicorn[standard]
+python-multipart
+pydantic
